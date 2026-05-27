@@ -81,8 +81,9 @@ header {
   overflow: hidden;
 }
 .direction-card.chill   { background: linear-gradient(135deg, #0f3d2e 0%, #1a5c43 100%); }
-.direction-card.walk    { background: linear-gradient(135deg, #4a3b0f 0%, #7a5f15 100%); }
-.direction-card.dash    { background: linear-gradient(135deg, #6b1414 0%, #a11f1f 100%); animation: pulse 1s infinite; }
+.direction-card.walk    { background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%); animation: pulse 2s infinite; }
+.direction-card.dash    { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); animation: pulse 1s infinite; }
+.direction-card.toolate { background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%); }
 .direction-card.missed  { background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%); }
 .direction-card.closed  { background: #1a1a1a; }
 @keyframes pulse {

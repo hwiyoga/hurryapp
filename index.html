@@ -313,7 +313,7 @@ function verdict(minutesUntil, station) {
   const slack = minutesUntil - walkMin;
 
   if (minutesUntil < 0) return { class: "missed", verdict: "MISSED", sub: "next train shown below" };
-  if (slack < 0)          return { class: "missed", verdict: "TOO LATE", sub: `need ${fmtMinSec(walkMin)} to platform` };
+  if (slack < 0)          return { class: "toolate", verdict: "TOO LATE", sub: `need ${fmtMinSec(walkMin)} to platform` };
   if (slack < 0.5)        return { class: "dash",   verdict: "DASH!",    sub: `only ${fmtMinSec(slack)} of slack` };
   if (slack < 2)          return { class: "walk",   verdict: "WALK FAST", sub: `${fmtMinSec(slack)} to spare` };
   return                         { class: "chill",  verdict: "CHILL",    sub: `${fmtMinSec(slack)} to spare` };

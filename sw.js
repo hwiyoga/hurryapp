@@ -1,4 +1,4 @@
-const CACHE = 'hurryapp-v11';
+const CACHE = 'hurryapp-v12';
 const ASSETS = [
   '/',
   '/index.html',
