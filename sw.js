@@ -1,9 +1,10 @@
-const CACHE = 'hurryapp-v10';
+const CACHE = 'hurryapp-v11';
 const ASSETS = [
   '/',
   '/index.html',
   '/style.css',
   '/schedules.js',
+  '/holidays.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',

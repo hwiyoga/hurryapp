@@ -39,6 +39,7 @@
 </div>
 
 <script src="/schedules.js"></script>
+<script src="/holidays.js"></script>
 <script>
 // ============================================================
 // ANONYMOUS TELEMETRY
@@ -208,6 +209,16 @@ function nowMinutes(date = new Date()) {
 function isWeekend(date = new Date()) {
   const d = date.getDay(); return d === 0 || d === 6;
 }
+// Off-peak = weekend OR Indonesian public holiday / cuti bersama
+// (MRT Jakarta runs the weekend timetable on both). Holiday list is in
+// /holidays.js (window.HOLIDAYS, keyed by year).
+function isOffPeak(date = new Date()) {
+  if (isWeekend(date)) return true;
+  const y = date.getFullYear();
+  const list = (window.HOLIDAYS && window.HOLIDAYS[y]) || [];
+  const ymd = `${y}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  return list.some((h) => h.date === ymd);
+}
 
 // ============================================================
 // SCHEDULE LOGIC
@@ -246,7 +257,7 @@ for (const [id, days] of Object.entries(window.STATION_SCHEDULES || {})) {
 function nextArrivalsAtStation(station, direction, nowMin, date = new Date()) {
   // northbound = from Lebak Bulus toward Bundaran HI
   // southbound = from Bundaran HI toward Lebak Bulus
-  const dayKey = isWeekend(date) ? "weekend" : "weekday";
+  const dayKey = isOffPeak(date) ? "weekend" : "weekday";
   const staticList = _STATION_MINS[station.id]?.[dayKey]?.[direction];
   const arrivals = [];
 
