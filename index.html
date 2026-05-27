@@ -313,10 +313,10 @@ function verdict(minutesUntil, station) {
   const slack = minutesUntil - walkMin;
 
   if (minutesUntil < 0) return { class: "missed", verdict: "MISSED", sub: "next train shown below" };
-  if (slack < 0)          return { class: "missed", verdict: "TOO LATE", sub: `need ${walkMin.toFixed(1)} min to platform` };
-  if (slack < 0.5)        return { class: "dash",   verdict: "DASH!",    sub: `only ${(slack*60).toFixed(0)}s of slack` };
-  if (slack < 2)          return { class: "walk",   verdict: "WALK FAST", sub: `${slack.toFixed(1)} min to spare` };
-  return                         { class: "chill",  verdict: "CHILL",    sub: `${slack.toFixed(1)} min to spare` };
+  if (slack < 0)          return { class: "missed", verdict: "TOO LATE", sub: `need ${fmtMinSec(walkMin)} to platform` };
+  if (slack < 0.5)        return { class: "dash",   verdict: "DASH!",    sub: `only ${fmtMinSec(slack)} of slack` };
+  if (slack < 2)          return { class: "walk",   verdict: "WALK FAST", sub: `${fmtMinSec(slack)} to spare` };
+  return                         { class: "chill",  verdict: "CHILL",    sub: `${fmtMinSec(slack)} to spare` };
 }
 
 // ============================================================
@@ -325,9 +325,13 @@ function verdict(minutesUntil, station) {
 let currentStation = null;
 let refreshInterval = null;
 
-function fmtMinutes(m) {
-  if (m < 1) return `${Math.round(m * 60)}s`;
-  return `${m.toFixed(1)} min`;
+function fmtMinSec(m) {
+  if (m < 0) m = 0;
+  const totalSec = Math.round(m * 60);
+  const mm = Math.floor(totalSec / 60);
+  const ss = totalSec % 60;
+  if (mm === 0) return `${ss}s`;
+  return `${mm} min ${ss}s`;
 }
 
 function renderDirections(station) {
@@ -370,7 +374,7 @@ function renderDirections(station) {
       card.classList.add(v.class);
 
       const nextNext = arrivals[1] != null
-        ? `next after: ${fmtMinutes(arrivals[1] - now)} · ${minToHM(arrivals[1])}`
+        ? `next after: ${fmtMinSec(arrivals[1] - now)} · arrival: ${minToHM(arrivals[1])}`
         : "";
 
       card.innerHTML = `
@@ -425,7 +429,7 @@ function setStation(station) {
   populatePicker();
   renderDirections(station);
   if (refreshInterval) clearInterval(refreshInterval);
-  refreshInterval = setInterval(() => renderDirections(station), 5000);
+  refreshInterval = setInterval(() => renderDirections(station), 1000);
 }
 
 function showStationList(msg) {
