@@ -74,3 +74,17 @@ baskara.hurryapp.id {
 http://165.22.96.5 {
     redir https://hurryapp.id{uri} permanent
 }
+
+# Your Everyday Tools — PDF tools, Flask container on caddy_net
+yet.hurryapp.id {
+     encode gzip
+     request_body {
+         max_size 100MB
+     }
+     reverse_proxy your-everyday-tools:5000 {
+         transport http {
+             read_timeout 300s
+             write_timeout 300s
+         }
+     }
+}
