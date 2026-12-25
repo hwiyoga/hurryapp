@@ -15,7 +15,7 @@
 // 2026 source: SKB 3 Menteri, via
 //   https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026
 
-window.HOLIDAYS = {
+const HOLIDAYS = {
   "2026": [
     { date: "2026-01-01", name: "Tahun Baru 2026 Masehi" },
     { date: "2026-01-16", name: "Isra Mikraj Nabi Muhammad saw." },
@@ -44,3 +44,6 @@ window.HOLIDAYS = {
     { date: "2026-12-25", name: "Kelahiran Yesus Kristus" }
   ]
 };
+
+if (typeof window !== "undefined") window.HOLIDAYS = HOLIDAYS;
+if (typeof module !== "undefined" && module.exports) module.exports = HOLIDAYS;

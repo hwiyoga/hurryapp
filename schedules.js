@@ -1,8 +1,9 @@
 // Per-station MRTJ official timetables, imported verbatim from
 // Data_from_MRTJ/clean/csv/ (one CSV per station, rounded nearest minute).
 // nextArrivalsAtStation() prefers this over the terminal-offset fallback.
-// Sets window.STATION_SCHEDULES — must load BEFORE the main inline script.
-window.STATION_SCHEDULES = {
+// Sets window.STATION_SCHEDULES in the browser; also CommonJS-exports for
+// the /api/next serverless endpoint. Must load BEFORE the main inline script.
+const STATION_SCHEDULES = {
   FTM: {
     weekday: {
       northbound: [
@@ -862,3 +863,6 @@ window.STATION_SCHEDULES = {
     }
   }
 };
+
+if (typeof window !== "undefined") window.STATION_SCHEDULES = STATION_SCHEDULES;
+if (typeof module !== "undefined" && module.exports) module.exports = STATION_SCHEDULES;
