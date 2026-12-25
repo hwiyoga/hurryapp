@@ -50,7 +50,9 @@
 // ============================================================
 const SESSION = Math.random().toString(36).slice(2, 10);
 const _loggedOnce = new Set();
+const BEACON_ENABLED = false; // Kevin (telemetry server) offline; re-enable when a sink is live
 function beacon(event, extras = {}) {
+  if (!BEACON_ENABLED) return;
   const params = new URLSearchParams({ e: event, s: SESSION, t: String(Date.now()) });
   for (const [k, v] of Object.entries(extras)) {
     params.set(k, String(v).slice(0, 80));
